@@ -1,0 +1,79 @@
+// Package game holds the game state and rules. It has no terminal code, so
+// tests can drive it with Step and check the result.
+package game
+
+import "math/rand/v2"
+
+// Map size, in tiles.
+const (
+	MapWidth  = 80
+	MapHeight = 21
+)
+
+// Action is one player command.
+type Action int
+
+const (
+	None Action = iota
+	MoveN
+	MoveS
+	MoveE
+	MoveW
+	MoveNE
+	MoveNW
+	MoveSE
+	MoveSW
+)
+
+var moves = map[Action]Point{
+	MoveN:  {0, -1},
+	MoveS:  {0, 1},
+	MoveE:  {1, 0},
+	MoveW:  {-1, 0},
+	MoveNE: {1, -1},
+	MoveNW: {-1, -1},
+	MoveSE: {1, 1},
+	MoveSW: {-1, 1},
+}
+
+// Game is the whole game state.
+type Game struct {
+	Seed    uint64
+	Map     *Map
+	Player  Point
+	Turn    int
+	Message string
+
+	// rng is the only source of randomness. The same seed and the same
+	// actions always give the same game.
+	rng *rand.Rand
+}
+
+// New starts a game. The same seed always gives the same dungeon.
+func New(seed uint64) *Game {
+	rng := rand.New(rand.NewPCG(seed, seed))
+	m := Generate(MapWidth, MapHeight, rng)
+	return &Game{
+		Seed:    seed,
+		Map:     m,
+		Player:  m.Rooms[0].Center(),
+		Message: "Welcome to factoryhack!",
+		rng:     rng,
+	}
+}
+
+// Step applies one action. A move into a wall doesn't take a turn.
+func (g *Game) Step(a Action) {
+	d, ok := moves[a]
+	if !ok {
+		return
+	}
+	next := g.Player.Add(d)
+	if g.Map.At(next) != Floor {
+		g.Message = "You bump into a wall."
+		return
+	}
+	g.Player = next
+	g.Turn++
+	g.Message = ""
+}
