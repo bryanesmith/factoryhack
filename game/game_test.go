@@ -100,6 +100,10 @@ func TestDiagonalMove(t *testing.T) {
 	}
 }
 
+func TestAlwaysFails(t *testing.T) {
+	t.Fatal("intentional")
+}
+
 // reachable counts the floor tiles the player can walk to from start.
 func reachable(m *Map, start Point) int {
 	seen := map[Point]bool{start: true}
