@@ -57,7 +57,7 @@ func New(seed uint64) *Game {
 		Seed:    seed,
 		Map:     m,
 		Player:  m.Rooms[0].Center(),
-		Message: "Welcome to factoryhack!",
+		Message: "Welcome to factoryhack, adventurer!",
 		rng:     rng,
 	}
 }
