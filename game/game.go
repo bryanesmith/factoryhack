@@ -75,11 +75,19 @@ func (g *Game) Step(a Action) {
 		return
 	}
 	next := g.Player.Add(d)
-	if g.Map.At(next) != Floor {
+	if g.Map.At(next) != Floor || cutsCorner(g.Map, g.Player, d) {
 		g.Message = "You bump into a wall."
 		return
 	}
 	g.Player = next
 	g.Turn++
 	g.Message = ""
+}
+
+// cutsCorner reports whether a diagonal step from p by d would squeeze
+// between two walls.
+func cutsCorner(m *Map, p, d Point) bool {
+	return d.X != 0 && d.Y != 0 &&
+		m.At(p.Add(Point{d.X, 0})) == Wall &&
+		m.At(p.Add(Point{0, d.Y})) == Wall
 }

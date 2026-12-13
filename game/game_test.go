@@ -121,6 +121,35 @@ func TestDiagonalMove(t *testing.T) {
 	}
 }
 
+func TestDiagonalCutsCornerBlocked(t *testing.T) {
+	g := &Game{Map: mapFrom(
+		"#####",
+		"##.##",
+		"#.###",
+		"#####",
+	), Player: Point{1, 2}}
+	g.Step(MoveNE)
+	if g.Player != (Point{1, 2}) || g.Turn != 0 {
+		t.Fatalf("player %v turn %d, want {1 2} turn 0", g.Player, g.Turn)
+	}
+	if g.Message != "You bump into a wall." {
+		t.Fatalf("message %q, want a wall bump", g.Message)
+	}
+}
+
+func TestDiagonalPastOneFloorAllowed(t *testing.T) {
+	g := &Game{Map: mapFrom(
+		"#####",
+		"##.##",
+		"#..##",
+		"#####",
+	), Player: Point{1, 2}}
+	g.Step(MoveNE)
+	if g.Player != (Point{2, 1}) || g.Turn != 1 {
+		t.Fatalf("player %v turn %d, want {2 1} turn 1", g.Player, g.Turn)
+	}
+}
+
 // reachable counts the floor tiles the player can walk to from start.
 func reachable(m *Map, start Point) int {
 	seen := map[Point]bool{start: true}
