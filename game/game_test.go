@@ -32,6 +32,12 @@ func TestDifferentSeedsDiffer(t *testing.T) {
 	}
 }
 
+func TestGreeting(t *testing.T) {
+	if got, want := New(1).Message, "Welcome to factoryhack, adventurer!"; got != want {
+		t.Fatalf("greeting %q, want %q", got, want)
+	}
+}
+
 func TestGeneratedDungeons(t *testing.T) {
 	for seed := range uint64(200) {
 		g := New(seed)
