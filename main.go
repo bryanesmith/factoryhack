@@ -95,19 +95,22 @@ func draw(s tcell.Screen, g *game.Game) {
 		}
 	}
 	s.SetContent(g.Player.X, g.Player.Y+1, '@', nil, tcell.StyleDefault.Bold(true))
-	text(s, 0, m.H+1, fmt.Sprintf("Seed: %d  Turn: %d  (q to quit)", g.Seed, g.Turn))
+	text(s, 0, m.H+1, fmt.Sprintf("Seed: %d  Turn: %d  Depth: %d  (q to quit)", g.Seed, g.Turn, g.Depth))
 	s.Show()
 }
 
-// glyph draws floor as '.', walls next to floor as '#', and solid rock as
-// blank.
+// glyph draws floor as '.', stairs as '>', walls next to floor as '#', and
+// solid rock as blank.
 func glyph(m *game.Map, p game.Point) rune {
-	if m.At(p) == game.Floor {
+	switch m.At(p) {
+	case game.Floor:
 		return '.'
+	case game.Stairs:
+		return '>'
 	}
 	for dy := -1; dy <= 1; dy++ {
 		for dx := -1; dx <= 1; dx++ {
-			if m.At(game.Point{X: p.X + dx, Y: p.Y + dy}) == game.Floor {
+			if m.At(game.Point{X: p.X + dx, Y: p.Y + dy}) != game.Wall {
 				return '#'
 			}
 		}
