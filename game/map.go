@@ -8,6 +8,7 @@ type Tile uint8
 const (
 	Wall Tile = iota
 	Floor
+	Stairs
 )
 
 // Point is a position on the map. X grows right, Y grows down.
@@ -86,6 +87,7 @@ func Generate(w, h int, rng *rand.Rand) *Map {
 		}
 		m.Rooms = append(m.Rooms, r)
 	}
+	m.Set(m.Rooms[len(m.Rooms)-1].Center(), Stairs)
 	return m
 }
 

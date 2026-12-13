@@ -2,7 +2,10 @@
 // tests can drive it with Step and check the result.
 package game
 
-import "math/rand/v2"
+import (
+	"fmt"
+	"math/rand/v2"
+)
 
 // Map size, in tiles.
 const (
@@ -43,6 +46,7 @@ type Game struct {
 	Map     *Map
 	Player  Point
 	Turn    int
+	Depth   int
 	Message string
 
 	// rng is the only source of randomness. The same seed and the same
@@ -58,12 +62,14 @@ func New(seed uint64) *Game {
 		Seed:    seed,
 		Map:     m,
 		Player:  m.Rooms[0].Center(),
+		Depth:   1,
 		Message: "Welcome to factoryhack, adventurer!",
 		rng:     rng,
 	}
 }
 
-// Step applies one action. A move into a wall doesn't take a turn.
+// Step applies one action. A move into a wall doesn't take a turn. A move
+// onto the stairs takes the player down to a new level.
 func (g *Game) Step(a Action) {
 	if a == Wait {
 		g.Turn++
@@ -75,13 +81,25 @@ func (g *Game) Step(a Action) {
 		return
 	}
 	next := g.Player.Add(d)
-	if g.Map.At(next) != Floor || cutsCorner(g.Map, g.Player, d) {
+	if g.Map.At(next) == Wall || cutsCorner(g.Map, g.Player, d) {
 		g.Message = "You bump into a wall."
 		return
 	}
 	g.Player = next
 	g.Turn++
 	g.Message = ""
+	if g.Map.At(next) == Stairs {
+		g.descend()
+	}
+}
+
+// descend builds the next level from the game's rng and puts the player in
+// its first room.
+func (g *Game) descend() {
+	g.Map = Generate(MapWidth, MapHeight, g.rng)
+	g.Player = g.Map.Rooms[0].Center()
+	g.Depth++
+	g.Message = fmt.Sprintf("You descend to depth %d.", g.Depth)
 }
 
 // cutsCorner reports whether a diagonal step from p by d would squeeze
