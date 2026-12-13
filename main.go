@@ -94,8 +94,11 @@ func draw(s tcell.Screen, g *game.Game) {
 			}
 		}
 	}
+	if g.Rat != nil {
+		s.SetContent(g.Rat.X, g.Rat.Y+1, 'r', nil, tcell.StyleDefault)
+	}
 	s.SetContent(g.Player.X, g.Player.Y+1, '@', nil, tcell.StyleDefault.Bold(true))
-	text(s, 0, m.H+1, fmt.Sprintf("Seed: %d  Turn: %d  Depth: %d  (q to quit)", g.Seed, g.Turn, g.Depth))
+	text(s, 0, m.H+1, fmt.Sprintf("Seed: %d  Turn: %d  Depth: %d  HP: %d  (q to quit)", g.Seed, g.Turn, g.Depth, g.HP))
 	s.Show()
 }
 
