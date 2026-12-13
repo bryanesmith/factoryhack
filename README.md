@@ -13,6 +13,7 @@ go run . -seed 42   # the same dungeon every time
 |---|---|
 | Arrows or `h` `j` `k` `l` | Move west, south, north, east |
 | `y` `u` `b` `n` | Move diagonally (NW, NE, SW, SE) |
+| `.` | Wait a turn |
 | `q` or Esc | Quit |
 
 ## Develop

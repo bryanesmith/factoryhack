@@ -23,6 +23,7 @@ const (
 	MoveNW
 	MoveSE
 	MoveSW
+	Wait
 )
 
 var moves = map[Action]Point{
@@ -64,6 +65,11 @@ func New(seed uint64) *Game {
 
 // Step applies one action. A move into a wall doesn't take a turn.
 func (g *Game) Step(a Action) {
+	if a == Wait {
+		g.Turn++
+		g.Message = "You wait."
+		return
+	}
 	d, ok := moves[a]
 	if !ok {
 		return

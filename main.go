@@ -76,6 +76,8 @@ func actionFor(ev *tcell.EventKey) game.Action {
 		return game.MoveSW
 	case 'n':
 		return game.MoveSE
+	case '.':
+		return game.Wait
 	}
 	return game.None
 }

@@ -93,6 +93,21 @@ func TestMoveIntoWall(t *testing.T) {
 	}
 }
 
+func TestWait(t *testing.T) {
+	g := &Game{Map: mapFrom(
+		"#####",
+		"#...#",
+		"#####",
+	), Player: Point{1, 1}}
+	g.Step(Wait)
+	if g.Player != (Point{1, 1}) || g.Turn != 1 {
+		t.Fatalf("player %v turn %d, want {1 1} turn 1", g.Player, g.Turn)
+	}
+	if g.Message != "You wait." {
+		t.Fatalf("message %q, want %q", g.Message, "You wait.")
+	}
+}
+
 func TestDiagonalMove(t *testing.T) {
 	g := &Game{Map: mapFrom(
 		"####",
